@@ -8,7 +8,11 @@
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <button id="theme" type="button" class="icon-button"><span class="icon i-theme"></span></button>
+    <header>
+      <p class="brand"><img src="icons/icon-48.png" alt="" />History Manager</p>
+      <button id="theme" type="button" class="icon-button"><span class="icon i-theme"></span></button>
+      <button id="settings" type="button" class="icon-button" title="Settings" aria-label="Settings"><span class="icon i-settings"></span></button>
+    </header>
     <main id="current" hidden>
       <div class="site">
         <span id="avatar" class="avatar" aria-hidden="true"></span>
@@ -29,9 +33,14 @@
       </div>
     </main>
     <p id="noSite" hidden>Open a website to pause or clear its history.</p>
+    <div id="everything" class="card">
+      <label class="row">
+        <span class="name">Pause all websites</span>
+        <input id="toggleAll" class="switch" type="checkbox" role="switch" aria-describedby="allHint scope" />
+      </label>
+      <p id="allHint">While on, revisiting a page also deletes its older visits.</p>
+    </div>
     <p id="scope">Only affects history saved in this browser. Your network, the sites you visit and Google Activity may still record visits.</p>
-    <button id="pausedSites"><span class="icon i-pause"></span><span>Paused sites<span id="pausedCount"></span></span></button>
-    <button id="manage" class="filled"><span class="icon i-history"></span>Manage all history</button>
     <script type="module" src="popup.js"></script>
   </body>
 </html>

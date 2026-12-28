@@ -2,6 +2,11 @@
 
 Notable changes to this project are listed here, newest first.
 
+## 1.5.0
+
+- Pause all websites at once with a new switch in the popup and the sidebar. Your paused sites list is kept.
+- Simpler popup: it shows the extension's name, and a settings icon replaces the paused sites and history buttons. Both pages are in the sidebar.
+
 ## 1.4.0
 
 - New paused sites page: see every paused site, add any site by address, and remove any of them. It replaces the list in the popup.

@@ -32,6 +32,12 @@ export const setPaused = async (site, on) => {
   await chrome.storage.local.set({ paused: on ? [...others, site] : others });
 };
 
+// Pauses every website. Kept apart from the list so resuming brings the paused sites back as they were.
+export const getPausedAll = async () =>
+  (await chrome.storage.local.get({ pausedAll: false })).pausedAll;
+
+export const setPausedAll = (on) => chrome.storage.local.set({ pausedAll: on });
+
 // A letter on a colour that stays the same for each site.
 export const paintAvatar = (node, site) => {
   let hue = 0;

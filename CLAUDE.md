@@ -11,6 +11,7 @@ Chrome extension (Manifest V3) that pauses, searches and deletes browser history
 ## Behaviour to preserve
 
 - **Pausing is delete-after-visit.** `background.js` calls `chrome.history.deleteUrl`, which removes every visit to that URL, including visits from before the pause. Chrome has no API to prevent recording.
+- **Pausing all websites is a separate flag** (`pausedAll`), never a change to the `paused` list, so turning it off restores the per-site choices. It covers http(s) only.
 - **A "page" is a URL, not a visit.** `chrome.history.search` returns one item per URL with its last visit time, so date filters match on last visit and deletion removes all visits.
 - **Site matching has one home:** `siteOf` and `matches` in `sites.js`. `siteOf` strips only a leading `www.` or `m.`, and never down to a bare ending (`m.com` stays `m.com`); `matches` covers the site and its subdomains, and must reject lookalikes (`notfacebook.com` for `facebook.com`). Both ignore anything that isn't http(s).
 - **The popup controls a paused parent domain** when there is one, rather than the exact host of the tab.

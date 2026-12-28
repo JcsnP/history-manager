@@ -17,6 +17,8 @@
         <a href="paused.html" aria-current="page"><span class="icon i-pause"></span>Paused sites</a>
         <a href="settings.html"><span class="icon i-settings"></span>Settings</a>
       </nav>
+      <label class="pause-all">Pause all websites<input id="pauseAll" class="switch" type="checkbox" role="switch" aria-describedby="pauseAllHint" /></label>
+      <p id="pauseAllHint">While on, revisiting a page also deletes its older visits.</p>
       <div class="about">
         <a href="https://github.com/JcsnP/history-manager" target="_blank" rel="noreferrer"><span class="icon i-github"></span>GitHub</a>
         <p id="version"></p>
@@ -25,6 +27,7 @@
     <main class="page">
       <h1>Paused sites</h1>
       <p id="intro">New visits to these sites and their subdomains aren't kept. Pages already saved stay until you delete them.</p>
+      <p id="allPaused" hidden>All websites are paused. This list applies again when you turn that off.</p>
       <form id="add" novalidate>
         <input id="newSite" type="text" inputmode="url" placeholder="example.com" aria-label="Site to pause" aria-describedby="status" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus />
         <button class="filled">Add site</button>

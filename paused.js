@@ -1,4 +1,4 @@
-import { getPaused, matches, paintAvatar, parseSite, setPaused } from "./sites.js";
+import { getPaused, getPausedAll, matches, paintAvatar, parseSite, setPaused } from "./sites.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -27,6 +27,7 @@ const row = (site) => {
   remove.onclick = async () => {
     await setPaused(site, false);
     const parent = await coveredBy(site);
+    if (await getPausedAll()) return say(`Removed ${site}, but all websites are still paused.`);
     say(parent ? `Removed ${site}, but ${parent} still pauses it.` : `Removed ${site}. New visits will be saved.`);
   };
   li.append(avatar, name, remove);
@@ -35,6 +36,7 @@ const row = (site) => {
 
 const render = async () => {
   const paused = (await getPaused()).sort((a, b) => a.localeCompare(b));
+  $("allPaused").hidden = !(await getPausedAll());
   const buttons = () => [...$("list").querySelectorAll("button")];
   const focused = document.activeElement;
   const index = buttons().indexOf(focused);
@@ -61,5 +63,5 @@ $("add").onsubmit = async (event) => {
 };
 
 // Covers changes made here, in the popup and in other tabs.
-chrome.storage.local.onChanged.addListener(({ paused }) => paused && render());
+chrome.storage.local.onChanged.addListener(({ paused, pausedAll }) => (paused || pausedAll) && render());
 await render();
