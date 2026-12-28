@@ -1,23 +1,25 @@
 .page { max-width: 1104px; }
 
-/* App bar and filters */
-#filters { position: sticky; top: 0; z-index: 1; padding: 16px 0 8px; background: var(--surface); }
-.app-bar { display: flex; align-items: center; gap: 12px; }
-h1 { margin: 0 12px 0 0; font-size: 20px; font-weight: 700; line-height: 28px; }
+/* Search fills the space left by the filter menus */
+#filters { position: sticky; top: 0; z-index: 1; padding: 12px 0 8px; background: var(--surface); }
+/* The sidebar already shows the page name, so the heading is only for screen readers */
+h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.app-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
 .search {
-  flex: 1;
+  flex: 1 1 240px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
-  height: 36px; /* same as the buttons beside it */
-  padding: 0 4px 0 12px;
+  height: 36px; /* same as the menus beside it */
   border: 1px solid var(--outline);
   border-radius: var(--radius);
+  padding: 0 4px 0 7px; /* lines the icon up with the checkboxes below */
   color: var(--on-surface-variant);
+  font-size: 16px;
   cursor: text;
 }
-.search:focus-within { border-color: var(--primary); outline: 1px solid var(--primary); }
+.search:has(#search:focus) { border-color: var(--primary); outline: 1px solid var(--primary); }
 .search .icon { width: 20px; height: 20px; }
 .search button.icon-button { width: 28px; height: 28px; }
 .search button .icon { width: 18px; height: 18px; }
@@ -25,13 +27,13 @@ h1 { margin: 0 12px 0 0; font-size: 20px; font-weight: 700; line-height: 28px; }
 .search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--on-surface); font: inherit; }
 .search input::placeholder { color: var(--on-surface-variant); opacity: 1; }
 
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0 8px; }
+.menus { display: flex; flex-wrap: wrap; gap: 8px; }
 button.text { border-color: transparent; color: var(--primary); }
 
 /* Dropdowns, built by dropdown.js */
 .dropdown { position: relative; }
-.dropdown > button { max-width: 180px; padding: 0 8px 0 12px; border-color: var(--outline-variant); font-weight: 500; }
-.dropdown > button[aria-expanded="true"] { border-color: var(--primary); }
+.dropdown > button { max-width: 180px; padding: 0 6px 0 10px; gap: 4px; border-color: var(--outline-variant); color: var(--on-surface-variant); font-weight: 500; }
+.dropdown > button[aria-expanded="true"] { border-color: var(--outline); background: var(--surface-container); color: var(--on-surface); }
 .dropdown.on > button { border-color: var(--primary); background: var(--secondary-container); color: var(--primary); }
 .dropdown-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dropdown-popup {
@@ -65,46 +67,61 @@ button.text { border-color: transparent; color: var(--primary); }
 /* Selection bar */
 #selection {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 0 8px;
   min-height: 40px;
-  padding: 0 4px 0 8px;
+  padding: 0 0 0 8px;
   border-radius: var(--radius);
   color: var(--on-surface-variant);
   transition: background var(--motion);
 }
-#selection.active { background: var(--secondary-container); color: var(--on-secondary-container); }
+#selection.active { padding-right: 4px; background: var(--secondary-container); color: var(--on-secondary-container); }
 #selection button { height: 32px; }
-#selection label { margin-right: auto; display: flex; align-items: center; gap: 12px; font-weight: 500; cursor: pointer; }
+#selection .text { padding: 0 10px; color: inherit; font-weight: 500; }
+#selection #collapseAll { border-color: var(--outline-variant); }
+#selection.active #collapseAll { border-color: var(--outline); }
+#selection #deleteAll { border-color: currentColor; color: var(--error); }
+.bulk { display: flex; gap: 8px; margin-left: auto; }
+#selection label { display: flex; align-items: center; gap: 12px; font-weight: 500; cursor: pointer; }
 
+/* Checkbox: a faint tick on hover shows what a click will do, then it fills in */
 input[type="checkbox"] {
   appearance: none;
   flex: none;
   position: relative;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   margin: 0;
-  border: 2px solid var(--on-surface-variant);
-  border-radius: 2px;
+  border: 1px solid var(--outline);
+  border-radius: 6px;
+  background: var(--surface);
   cursor: pointer;
+  transition: background var(--motion), border-color var(--motion);
 }
-input[type="checkbox"]::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; } /* 32px target, one row high */
-input[type="checkbox"]:hover::before { background: var(--on-surface); opacity: 0.08; }
-input[type="checkbox"]:is(:checked, :indeterminate) { border-color: var(--primary); background: var(--primary); }
-input[type="checkbox"]:is(:checked, :indeterminate)::after {
+input[type="checkbox"]::before { content: ""; position: absolute; inset: -8px; } /* 32px target, one row high */
+input[type="checkbox"]::after {
   content: "";
   position: absolute;
-  inset: -2px;
-  background: var(--on-primary);
+  inset: -1px;
+  background: var(--primary);
   mask: var(--icon-check) center / contain no-repeat;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity var(--motion), transform var(--motion);
 }
+input[type="checkbox"]:enabled:hover { border-color: var(--primary); }
+input[type="checkbox"]:enabled:hover::after { opacity: 0.4; transform: scale(0.85); }
+input[type="checkbox"]:is(:checked, :indeterminate) { border-color: var(--primary); background: var(--primary); }
+input[type="checkbox"]:is(:checked, :indeterminate)::after,
+input[type="checkbox"]:enabled:is(:checked, :indeterminate):hover::after { background: var(--on-primary); opacity: 1; transform: none; }
 input[type="checkbox"]:indeterminate::after { mask-image: var(--icon-dash); }
 input[type="checkbox"]:disabled { opacity: 0.38; cursor: default; }
-@media (forced-colors: active) { input[type="checkbox"] { appearance: auto; } }
+@media (forced-colors: active) { input[type="checkbox"] { appearance: auto; } input[type="checkbox"]::after { display: none; } }
 
 /* List: one group per day, one line per page */
 #list h2 { margin: 8px 0 0; font-size: 14px; }
-button.day { width: 100%; height: 32px; padding: 0 8px 0 7px; border: 0; justify-content: flex-start; gap: 11px; }
+button.day { width: 100%; height: 32px; padding: 0 8px; border: 0; justify-content: flex-start; gap: 12px; }
 button.day .icon { color: var(--on-surface-variant); transition: transform var(--motion); }
 button.day[aria-expanded="false"] .icon { transform: rotate(-90deg); }
 .row { display: flex; align-items: center; gap: 12px; height: 32px; padding: 0 4px 0 8px; border-radius: var(--radius); }
@@ -155,8 +172,7 @@ dialog p { margin: 0 0 24px; color: var(--on-surface-variant); }
 
 @media (max-width: 860px) {
   #filters { position: static; }
-  .app-bar { flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-  .search { order: 1; flex-basis: 100%; }
+  .search { flex-basis: 100%; }
   .url { display: none; }
   .title { flex: 1; max-width: none; }
 }

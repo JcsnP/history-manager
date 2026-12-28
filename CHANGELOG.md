@@ -2,11 +2,12 @@
 
 Notable changes to this project are listed here, newest first.
 
-## Unreleased
+## 1.4.0
 
 - New paused sites page: see every paused site, add any site by address, and remove any of them. It replaces the list in the popup.
 - New sidebar linking history, paused sites and settings, with the version and a link to GitHub.
 - New settings page with a light, dark or system theme. It replaces the theme button on the history page; the popup keeps its button.
+- Simpler history page: search and filters share one line, and the date filter is now a menu. Checkboxes have a new look.
 - Fixed: pausing or clearing `m.com` or `www.com` affected every `.com` site.
 
 ## 1.3.1

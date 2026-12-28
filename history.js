@@ -12,9 +12,21 @@ let cursor = 0; // the group that rows are being added to
 const collapsed = new Set(); // keys of the days that are folded away
 let anchor = null; // last checkbox clicked, for shift-click ranges
 let busy = false;
-const range = $("filters").elements.range; // radio group
 const selected = new Set(); // URLs, always a subset of `shown`
 
+const range = dropdown($("range"), {
+  label: "Last visited",
+  options: [
+    { value: "any", label: "Any time" },
+    { value: "hour", label: "Last hour" },
+    { value: "today", label: "Today" },
+    { value: "yesterday", label: "Yesterday" },
+    { value: "week", label: "Last 7 days" },
+    { value: "month", label: "Last 30 days" },
+    { value: "older", label: "Older than 30 days" },
+  ],
+  onChange: () => render(),
+});
 const ALL_SITES = { value: "", label: "All sites" };
 const siteFilter = dropdown($("siteFilter"), {
   label: "Site",
@@ -204,6 +216,8 @@ const renderSelection = () => {
   $("selection").classList.toggle("active", n > 0);
   $("deleteSelected").hidden = !n;
   $("deleteSelected").disabled = busy;
+  // One delete button at a time, so "all" is never beside "selected".
+  $("deleteAll").hidden = n > 0;
   $("deleteAll").disabled = busy || !items.length;
   renderDayCounts();
 };
@@ -242,6 +256,7 @@ const render = ({ keepPlace = false } = {}) => {
   renderCollapseAll();
   if (!keepPlace) window.scrollTo(0, 0);
 
+  $("range").classList.toggle("on", range.value !== "any");
   $("siteFilter").classList.toggle("on", !!site);
   $("clearSearch").hidden = !$("search").value;
   $("reset").hidden = !filtersActive();
@@ -384,7 +399,6 @@ $("clearSearch").onclick = () => {
   render();
   $("search").focus();
 };
-for (const radio of range) radio.onchange = () => render();
 $("reset").onclick = () => {
   $("search").value = "";
   siteFilter.value = "";

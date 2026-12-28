@@ -24,35 +24,28 @@
     </aside>
     <div class="page">
       <form id="filters">
+        <h1>History</h1>
         <div class="app-bar">
-          <h1>History</h1>
           <label class="search">
             <span class="icon i-search"></span>
             <input id="search" type="search" placeholder="Search titles and addresses" aria-label="Search history" autofocus />
             <button id="clearSearch" type="button" class="icon-button" title="Clear search" aria-label="Clear search" hidden><span class="icon i-close"></span></button>
           </label>
-          <button id="deleteAll" type="button" class="error" disabled><span class="icon i-delete"></span>Delete all history</button>
-        </div>
-
-        <div class="toolbar">
-          <div class="segments" role="radiogroup" aria-label="Last visited">
-            <label><input type="radio" name="range" value="any" checked />Any time</label>
-            <label><input type="radio" name="range" value="hour" />Last hour</label>
-            <label><input type="radio" name="range" value="today" />Today</label>
-            <label><input type="radio" name="range" value="yesterday" />Yesterday</label>
-            <label title="Last 7 days"><input type="radio" name="range" value="week" aria-label="Last 7 days" />7 days</label>
-            <label title="Last 30 days"><input type="radio" name="range" value="month" aria-label="Last 30 days" />30 days</label>
-            <label title="Older than 30 days"><input type="radio" name="range" value="older" aria-label="Older than 30 days" />Older</label>
+          <div class="menus">
+            <div id="range"></div>
+            <div id="siteFilter"></div>
+            <div id="sort"></div>
           </div>
-          <div id="siteFilter"></div>
-          <div id="sort"></div>
-          <button id="reset" type="button" class="text" hidden>Reset</button>
         </div>
 
         <div id="selection">
           <label><input id="selectAll" type="checkbox" disabled /><span id="count">Loading history…</span></label>
-          <button id="deleteSelected" type="button" class="filled error" hidden><span class="icon i-delete"></span>Delete selected</button>
-          <button id="collapseAll" type="button" class="text" hidden></button>
+          <button id="reset" type="button" class="text" hidden>Clear filters</button>
+          <div class="bulk">
+            <button id="collapseAll" type="button" class="text" hidden></button>
+            <button id="deleteAll" type="button" class="text" disabled>Delete all history</button>
+            <button id="deleteSelected" type="button" class="filled error" hidden><span class="icon i-delete"></span>Delete selected</button>
+          </div>
         </div>
       </form>
 
