@@ -1,4 +1,4 @@
-import { clearHistory, getPaused, historyUrls, matches, pageCount, paintAvatar, paintFavicon, setPaused, siteOf } from "./sites.js";
+import { clearHistory, getPaused, getPausedAll, historyUrls, matches, pageCount, paintAvatar, paintFavicon, setPaused, setPausedAll, siteOf } from "./sites.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -19,21 +19,26 @@ const showSite = async () => {
 };
 
 const render = async () => {
-  const paused = await getPaused();
+  const [paused, pausedAll] = await Promise.all([getPaused(), getPausedAll()]);
   // If a parent domain is paused, control that one: the broadest, since it decides what is kept.
   const [covering] = paused.filter((s) => matches(url, s)).sort((a, b) => a.length - b.length);
   if (covering) site = covering;
   if (site && $("site").textContent !== site) showSite();
-  const isPaused = paused.includes(site);
-  $("state").textContent = isPaused ? "Paused. New visits aren't kept." : "Visits are being saved.";
+  const isPaused = pausedAll || paused.includes(site);
+  $("state").textContent = isPaused ? "New visits aren't kept." : "Visits are being saved.";
   $("state").classList.toggle("paused", isPaused);
   $("toggle").checked = isPaused;
-
-  $("pausedCount").textContent = paused.length ? ` (${paused.length.toLocaleString()})` : "";
+  $("toggle").disabled = pausedAll; // one site can't be resumed while everything is paused
+  $("toggleAll").checked = pausedAll;
 };
 
 $("toggle").onchange = async () => {
   await setPaused(site, $("toggle").checked);
+  await render();
+};
+
+$("toggleAll").onchange = async () => {
+  await setPausedAll($("toggleAll").checked);
   await render();
 };
 
@@ -51,13 +56,8 @@ $("clear").onclick = async () => {
   $("pages").textContent = `Deleted ${pageCount(await clearHistory(site))}`;
 };
 
-$("pausedSites").onclick = async () => {
-  await chrome.tabs.create({ url: "paused.html" });
-  window.close();
-};
-
-$("manage").onclick = async () => {
-  await chrome.tabs.create({ url: "history.html" });
+$("settings").onclick = async () => {
+  await chrome.tabs.create({ url: "settings.html" });
   window.close();
 };
 

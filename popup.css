@@ -1,5 +1,10 @@
-body { position: relative; width: 340px; padding: 16px; }
-main, #noSite, #scope { margin: 0 0 16px; }
+body { width: 340px; padding: 16px; }
+/* The last icon lines up with the content edge; the space below the icons matches the space above */
+header { display: flex; align-items: center; margin: 0 -8px 12px 0; }
+.brand { flex: 1; display: flex; align-items: center; gap: 10px; margin: 0; font-size: 16px; font-weight: 700; }
+.brand img { width: 24px; height: 24px; }
+main { margin: 0; }
+#noSite, #everything { margin: 0 0 16px; }
 
 .site { display: flex; align-items: center; gap: 12px; padding: 0 0 16px; }
 .site div { min-width: 0; }
@@ -7,45 +12,16 @@ h1 { margin: 0; font-size: 18px; font-weight: 700; line-height: 24px; overflow-w
 #state { margin: 0; color: var(--on-surface-variant); }
 #state.paused { color: var(--primary); font-weight: 600; }
 #noSite { color: var(--on-surface-variant); }
-#scope { color: var(--on-surface-variant); font-size: 12px; line-height: 16px; }
+#scope { margin: 0; color: var(--on-surface-variant); font-size: 12px; line-height: 16px; }
 
 .card { border: solid var(--outline-variant); border-width: 1px 0; }
 .row { display: flex; align-items: center; gap: 12px; min-height: 52px; }
 .card > .row + .row { border-top: 1px solid var(--outline-variant); }
 label.row { cursor: pointer; }
+label.row:has(:disabled) { cursor: default; }
+/* The site's card above already draws this line */
+main:not([hidden]) ~ #everything { border-top: 0; }
+#allHint { margin: -8px 0 12px; color: var(--on-surface-variant); font-size: 12px; line-height: 16px; }
 .row button { height: 30px; padding: 0 12px; }
 .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 button.armed { border-color: transparent; background: var(--error); color: var(--on-error); }
-
-.switch {
-  appearance: none;
-  position: relative;
-  flex: none;
-  width: 32px;
-  height: 18px;
-  margin: 0;
-  border-radius: 9px;
-  background: var(--outline);
-  cursor: pointer;
-  transition: background var(--motion);
-}
-.switch::before {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--surface);
-  transition: transform var(--motion);
-}
-.switch:checked { background: var(--primary); }
-.switch:checked::before { transform: translateX(14px); }
-
-#pausedSites, #manage { width: 100%; }
-#pausedSites { margin: 0 0 8px; }
-
-/* Top right corner, level with the site name; the icon lines up with the content edge */
-#theme { position: absolute; top: 20px; right: 8px; }
-.site, #noSite { padding-right: 40px; }

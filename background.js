@@ -1,8 +1,8 @@
-import { getPaused, matches } from "./sites.js";
+import { getPaused, getPausedAll, matches, siteOf } from "./sites.js";
 
 chrome.history.onVisited.addListener(async ({ url }) => {
-  const paused = await getPaused();
-  if (paused.some((site) => matches(url, site))) {
+  if (!siteOf(url)) return; // not a website
+  if ((await getPausedAll()) || (await getPaused()).some((site) => matches(url, site))) {
     await chrome.history.deleteUrl({ url });
   }
 });
