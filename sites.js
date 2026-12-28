@@ -7,12 +7,21 @@ const hostOf = (url) => {
   }
 };
 
-export const siteOf = (url) => hostOf(url)?.replace(/^(www|m)\./, "") ?? null;
+// Keeps the prefix when only "com" would be left (m.com), as that would match every .com site.
+export const siteOf = (url) => hostOf(url)?.replace(/^(www|m)\.(?=.+\.)/, "") ?? null;
 
 // "facebook.com" matches facebook.com and any subdomain, not notfacebook.com
 export const matches = (url, site) => {
   const host = hostOf(url);
   return host === site || !!host?.endsWith(`.${site}`);
+};
+
+// The site someone typed or pasted: "example.com", "*.example.com" or a full address.
+export const parseSite = (text) => {
+  const address = text.trim().replace(/^(\*?\.)+/, "");
+  const site = siteOf(/^[a-z][a-z\d+.-]*:\/\//i.test(address) ? address : `https://${address}`);
+  // A bare word like "facebook" or "com" is either a typo or far too broad.
+  return site === "localhost" || /^([\w-]+\.)+[\w-]+$/.test(site ?? "") ? site : null;
 };
 
 export const getPaused = async () =>

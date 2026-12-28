@@ -1,0 +1,46 @@
+/* Layout shared by the full pages: a sidebar beside the page's own content. */
+body { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
+.page { min-width: 0; padding: 0 32px 96px; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 16px 12px;
+  overflow-y: auto;
+  border-right: 1px solid var(--outline-variant);
+}
+.brand { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 4px 12px; font-size: 16px; font-weight: 700; }
+.brand img { width: 24px; height: 24px; }
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; }
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sidebar a:hover { background: var(--surface-highest); color: var(--on-surface); }
+.sidebar a[aria-current] { background: var(--secondary-container); color: var(--primary); font-weight: 600; }
+.sidebar .icon { width: 20px; height: 20px; }
+.about { margin-top: auto; padding-top: 16px; }
+#version { margin: 4px 0 0; padding: 0 12px; color: var(--on-surface-variant); font-size: 12px; }
+@media (forced-colors: active) { .sidebar a[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; } }
+
+/* Too narrow for two columns: the sidebar becomes a bar across the top */
+@media (max-width: 860px) {
+  body { display: block; }
+  .page { padding: 0 12px 96px; }
+  .sidebar { position: static; flex-flow: row wrap; align-items: center; gap: 4px; height: auto; padding: 8px 12px; border: solid var(--outline-variant); border-width: 0 0 1px; }
+  .brand { display: none; }
+  .sidebar nav { flex-flow: row wrap; }
+  .sidebar a { gap: 8px; padding: 0 10px; }
+  .about { display: flex; align-items: center; margin: 0 0 0 auto; padding: 0; }
+  #version { margin: 0; }
+}

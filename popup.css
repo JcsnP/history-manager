@@ -1,5 +1,5 @@
 body { position: relative; width: 340px; padding: 16px; }
-main, #noSite, #scope, section { margin: 0 0 16px; }
+main, #noSite, #scope { margin: 0 0 16px; }
 
 .site { display: flex; align-items: center; gap: 12px; padding: 0 0 16px; }
 .site div { min-width: 0; }
@@ -43,10 +43,8 @@ button.armed { border-color: transparent; background: var(--error); color: var(-
 .switch:checked { background: var(--primary); }
 .switch:checked::before { transform: translateX(14px); }
 
-h2 { margin: 0; padding: 0 0 8px; color: var(--on-surface-variant); font-size: 14px; font-weight: 600; }
-ul { max-height: 208px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
-ul .row { min-height: 44px; }
-#manage { width: 100%; }
+#pausedSites, #manage { width: 100%; }
+#pausedSites { margin: 0 0 8px; }
 
 /* Top right corner, level with the site name; the icon lines up with the content edge */
 #theme { position: absolute; top: 20px; right: 8px; }

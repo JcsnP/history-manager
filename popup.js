@@ -4,39 +4,32 @@ const $ = (id) => document.getElementById(id);
 
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 const url = tab?.url ?? "";
-// If a parent domain is already paused, control that one.
-const site = (await getPaused()).find((s) => matches(url, s)) ?? siteOf(url);
+let site = siteOf(url);
 
-const pausedRow = (s) => {
-  const li = document.createElement("li");
-  const name = document.createElement("span");
-  const resume = document.createElement("button");
-  li.className = "row";
-  name.className = "name";
-  name.textContent = name.title = s;
-  resume.textContent = "Resume";
-  resume.setAttribute("aria-label", `Resume history for ${s}`);
-  resume.onclick = async () => {
-    await setPaused(s, false);
-    await render();
-    // The clicked button is gone, so move keyboard focus somewhere useful.
-    ($("list").querySelector("button") ?? $("toggle")).focus();
-  };
-  li.append(name, resume);
-  return li;
+const showSite = async () => {
+  const current = site;
+  $("site").textContent = current;
+  if (!$("avatar").classList.contains("favicon")) paintAvatar($("avatar"), current);
+  $("pages").textContent = "Counting pages…";
+  $("clear").disabled = true;
+  const { length } = await historyUrls(current);
+  if (current !== site) return; // the site changed while this was counting
+  $("pages").textContent = length ? `${pageCount(length)} saved` : "No pages saved";
+  $("clear").disabled = !length;
 };
 
 const render = async () => {
   const paused = await getPaused();
+  // If a parent domain is paused, control that one: the broadest, since it decides what is kept.
+  const [covering] = paused.filter((s) => matches(url, s)).sort((a, b) => a.length - b.length);
+  if (covering) site = covering;
+  if (site && $("site").textContent !== site) showSite();
   const isPaused = paused.includes(site);
   $("state").textContent = isPaused ? "Paused. New visits aren't kept." : "Visits are being saved.";
   $("state").classList.toggle("paused", isPaused);
   $("toggle").checked = isPaused;
 
-  const others = paused.filter((s) => s !== site);
-  $("others").hidden = !others.length;
-  $("othersTitle").textContent = site ? "Also paused" : "Paused sites";
-  $("list").replaceChildren(...others.map(pausedRow));
+  $("pausedCount").textContent = paused.length ? ` (${paused.length.toLocaleString()})` : "";
 };
 
 $("toggle").onchange = async () => {
@@ -58,20 +51,17 @@ $("clear").onclick = async () => {
   $("pages").textContent = `Deleted ${pageCount(await clearHistory(site))}`;
 };
 
+$("pausedSites").onclick = async () => {
+  await chrome.tabs.create({ url: "paused.html" });
+  window.close();
+};
+
 $("manage").onclick = async () => {
   await chrome.tabs.create({ url: "history.html" });
   window.close();
 };
 
-$("site").textContent = site;
-paintAvatar($("avatar"), site);
-if (site && tab.favIconUrl) paintFavicon($("avatar"), tab.favIconUrl);
 $("current").hidden = !site;
 $("noSite").hidden = !!site;
 await render();
-
-if (site) {
-  const { length } = await historyUrls(site);
-  $("pages").textContent = length ? `${pageCount(length)} saved` : "No pages saved";
-  $("clear").disabled = !length;
-}
+if (site && tab.favIconUrl) paintFavicon($("avatar"), tab.favIconUrl);

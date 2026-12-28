@@ -1,0 +1,29 @@
+.page { max-width: 704px; padding-top: 16px; }
+h1 { margin: 0; font-size: 20px; font-weight: 700; line-height: 36px; }
+#intro { margin: 8px 0 16px; color: var(--on-surface-variant); }
+
+#add { display: flex; gap: 8px; }
+#newSite {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--on-surface);
+  font: inherit;
+}
+#newSite::placeholder { color: var(--on-surface-variant); opacity: 1; }
+#newSite:focus { border-color: var(--primary); outline: 1px solid var(--primary); outline-offset: 0; }
+#newSite[aria-invalid="true"] { border-color: var(--error); outline-color: var(--error); }
+/* Always one line high, so the list doesn't jump when a message appears */
+#status { min-height: 20px; margin: 8px 0 16px; color: var(--on-surface-variant); overflow-wrap: anywhere; }
+#status.invalid { color: var(--error); }
+
+h2 { margin: 0 0 8px; color: var(--on-surface-variant); font-size: 14px; font-weight: 600; }
+ul { margin: 0; padding: 0; border: solid var(--outline-variant); border-width: 1px 0; list-style: none; }
+li { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+li + li { border-top: 1px solid var(--outline-variant); }
+li button { height: 30px; padding: 0 12px; }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
