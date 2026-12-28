@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>History Manager</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <button id="theme" type="button" class="icon-button"><span class="icon i-theme"></span></button>
+    <main id="current" hidden>
+      <div class="site">
+        <span id="avatar" class="avatar" aria-hidden="true"></span>
+        <div>
+          <h1 id="site"></h1>
+          <p id="state"></p>
+        </div>
+      </div>
+      <div class="card">
+        <label class="row">
+          <span class="name">Pause history</span>
+          <input id="toggle" class="switch" type="checkbox" role="switch" aria-describedby="scope" />
+        </label>
+        <div class="row">
+          <span id="pages" class="name" role="status">Counting pages…</span>
+          <button id="clear" class="error" disabled>Clear</button>
+        </div>
+      </div>
+    </main>
+    <p id="noSite" hidden>Open a website to pause or clear its history.</p>
+    <p id="scope">Only affects history saved in this browser. Your network, the sites you visit and Google Activity may still record visits.</p>
+    <section id="others" hidden>
+      <h2 id="othersTitle"></h2>
+      <ul id="list" class="card"></ul>
+    </section>
+    <button id="manage" class="filled"><span class="icon i-history"></span>Manage all history</button>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

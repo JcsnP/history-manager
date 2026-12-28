@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>History Manager</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="history.css" />
+  </head>
+  <body>
+    <form id="filters">
+      <div class="app-bar">
+        <h1><span class="icon i-history"></span>History</h1>
+        <label class="search">
+          <span class="icon i-search"></span>
+          <input id="search" type="search" placeholder="Search titles and addresses" aria-label="Search history" autofocus />
+          <button id="clearSearch" type="button" class="icon-button" title="Clear search" aria-label="Clear search" hidden><span class="icon i-close"></span></button>
+        </label>
+        <button id="deleteAll" type="button" class="error" disabled><span class="icon i-delete"></span>Delete all history</button>
+        <button id="theme" type="button" class="icon-button"><span class="icon i-theme"></span></button>
+      </div>
+
+      <div class="toolbar">
+        <div class="segments" role="radiogroup" aria-label="Last visited">
+          <label><input type="radio" name="range" value="any" checked />Any time</label>
+          <label><input type="radio" name="range" value="hour" />Last hour</label>
+          <label><input type="radio" name="range" value="today" />Today</label>
+          <label><input type="radio" name="range" value="yesterday" />Yesterday</label>
+          <label title="Last 7 days"><input type="radio" name="range" value="week" aria-label="Last 7 days" />7 days</label>
+          <label title="Last 30 days"><input type="radio" name="range" value="month" aria-label="Last 30 days" />30 days</label>
+          <label title="Older than 30 days"><input type="radio" name="range" value="older" aria-label="Older than 30 days" />Older</label>
+        </div>
+        <div id="siteFilter"></div>
+        <div id="sort"></div>
+        <button id="reset" type="button" class="text" hidden>Reset</button>
+      </div>
+
+      <div id="selection">
+        <label><input id="selectAll" type="checkbox" disabled /><span id="count">Loading history…</span></label>
+        <button id="deleteSelected" type="button" class="filled error" hidden><span class="icon i-delete"></span>Delete selected</button>
+        <button id="collapseAll" type="button" class="text" hidden></button>
+      </div>
+    </form>
+
+    <main>
+      <div id="list"></div>
+      <div id="empty" hidden><span class="icon i-history"></span><p id="emptyText"></p></div>
+      <div id="more"></div>
+    </main>
+    <p id="status" role="status"></p>
+
+    <dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+      <form method="dialog">
+        <h2 id="confirmTitle"></h2>
+        <p id="confirmText"></p>
+        <div class="actions">
+          <button value="" autofocus>Cancel</button>
+          <button id="confirmOk" class="filled error" value="ok"></button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="history.js"></script>
+  </body>
+</html>

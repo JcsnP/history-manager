@@ -1,0 +1,142 @@
+/* Colour roles, icons and components shared by the popup and the history page. */
+:root {
+  color-scheme: light;
+  --primary: #4608ad;
+  --on-primary: #fff;
+  --secondary-container: #f3effb;
+  --on-secondary-container: #1c1b22;
+  --surface: #fff;
+  --surface-container: #f3effb;
+  --surface-high: #fff;
+  --surface-highest: #f7f5fb;
+  --on-surface: #1c1b22;
+  --on-surface-variant: #62616b;
+  --outline: #8e8d99;
+  --outline-variant: #dcdce1;
+  --error: #b3261e;
+  --on-error: #fff;
+  --inverse-surface: #3a3942;
+  --inverse-on-surface: #fff;
+  --avatar-bg: 88%;
+  --avatar-text: 26%;
+  --radius: 5px;
+  --motion: 200ms cubic-bezier(0.2, 0, 0, 1);
+  --icon-delete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 9v10H8V9h8m-1.5-6h-5l-1 1H5v2h14V4h-3.5l-1-1zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7z'/%3E%3C/svg%3E");
+  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");
+  --icon-history: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z'/%3E%3C/svg%3E");
+  --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E");
+  --icon-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+  --icon-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 11h14v2H5z'/%3E%3C/svg%3E");
+  --icon-theme: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.37 5.51C9.19 6.15 9.1 6.82 9.1 7.5c0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49zM12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z'/%3E%3C/svg%3E");
+}
+/* theme.js sets data-theme from the saved choice or the system setting */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #b392ff;
+  --on-primary: #1b1a21;
+  --secondary-container: #2c2640;
+  --on-secondary-container: #f1f0f5;
+  --surface: #1b1a21;
+  --surface-container: #26232f;
+  --surface-high: #24222c;
+  --surface-highest: #24222c;
+  --on-surface: #f1f0f5;
+  --on-surface-variant: #aaa8b5;
+  --outline: #7d7b8a;
+  --outline-variant: #393743;
+  --error: #f2b8b5;
+  --on-error: #601410;
+  --inverse-surface: #f1f0f5;
+  --inverse-on-surface: #1b1a21;
+  --avatar-bg: 26%;
+  --avatar-text: 86%;
+  --icon-theme: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' d='M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 14px/20px Roboto, system-ui, sans-serif;
+}
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.icon {
+  flex: none;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+  forced-color-adjust: none;
+}
+.i-delete { --icon: var(--icon-delete); }
+.i-search { --icon: var(--icon-search); }
+.i-history { --icon: var(--icon-history); }
+.i-close { --icon: var(--icon-close); }
+.i-down { --icon: var(--icon-down); }
+.i-check { --icon: var(--icon-check); }
+.i-theme { --icon: var(--icon-theme); }
+@media (forced-colors: active) { .icon { background: ButtonText; } }
+
+/* Buttons: outlined by default, plus .filled and .icon-button */
+button {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--on-surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button .icon { width: 18px; height: 18px; }
+button.filled { border-color: transparent; background: var(--primary); color: var(--on-primary); }
+button.error { color: var(--error); }
+button.filled.error { background: var(--error); color: var(--on-error); }
+button.icon-button { width: 36px; padding: 0; border-color: transparent; color: var(--on-surface-variant); }
+button.icon-button .icon { width: 20px; height: 20px; }
+button:disabled { opacity: 0.38; cursor: default; }
+
+/* State layer: a tint of the content colour on hover and press */
+button::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion);
+}
+button:enabled:hover::after { opacity: 0.08; }
+button:enabled:active::after { opacity: 0.16; }
+
+/* Site monogram; --hue is set per site */
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  background: hsl(var(--hue, 260) 45% var(--avatar-bg));
+  color: hsl(var(--hue, 260) 50% var(--avatar-text));
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.avatar.favicon { background: none; }
+.avatar.favicon img { width: 100%; height: 100%; object-fit: contain; }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::backdrop { transition: none !important; animation: none !important; } }
