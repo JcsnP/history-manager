@@ -62,4 +62,5 @@ For maintainers:
    ```
 
 3. Load the unzipped copy in Chrome and run through the test list above.
-4. Tag the commit, for example `v1.3.1`, and attach the zip to a GitHub release.
+4. On an up-to-date `main`, run `scripts/tag.sh`. It tags the commit with the version in `manifest.json`, such as `v1.3.1`, and pushes the tag.
+5. Attach the zip to a GitHub release for that tag.
