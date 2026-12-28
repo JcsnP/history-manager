@@ -12,7 +12,11 @@ It is plain HTML, CSS and JavaScript, with no dependencies and no build step.
 
 - Pause history for the current site. Subdomains are included.
 - See how many of the site's pages are saved, and delete them all.
-- See your other paused sites and resume any of them.
+
+**On the paused sites page**
+
+- See every paused site in one list.
+- Add any site by typing or pasting its address, or remove one to save its history again.
 
 **On the full history page**
 
@@ -20,7 +24,7 @@ It is plain HTML, CSS and JavaScript, with no dependencies and no build step.
 - Sort by newest, oldest or most visited, and collapse days you don't need.
 - Delete one page, a selection (shift-click selects a range) or all history.
 
-Both have light and dark themes.
+A sidebar links the full pages: history, paused sites and settings, where you choose a light, dark or system theme.
 
 ## Install from source
 
@@ -61,10 +65,13 @@ Edit the files, then reload the extension from `chrome://extensions`. [CONTRIBUT
 | `background.js` | Service worker that deletes new visits to paused sites |
 | `sites.js` | Shared logic: site matching, paused list, history queries, site icons |
 | `popup.*` | Toolbar popup |
+| `paused.*` | Paused sites page |
+| `settings.*` | Settings page, also the extension's options page |
+| `sidebar.*` | Sidebar and layout shared by the full pages |
 | `history.*` | Full history page |
 | `dropdown.js` | Accessible dropdown used on the history page |
 | `theme.js` | Light and dark theme switching |
-| `base.css` | Colours, icons and components shared by both pages |
+| `base.css` | Colours, icons and components shared by all pages |
 
 Found a security problem? See [SECURITY.md](SECURITY.md).
 

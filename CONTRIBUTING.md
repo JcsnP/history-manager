@@ -12,7 +12,7 @@ There is nothing to install or build.
 2. Create a separate Chrome profile for testing. The extension deletes history permanently, so keep it away from your own.
 3. In that profile, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the repository folder.
 
-After an edit, reopen the popup or refresh the history page. For changes to `manifest.json` or `background.js`, click the reload button on the extension's card first.
+After an edit, reopen the popup or refresh the page you changed. For changes to `manifest.json` or `background.js`, click the reload button on the extension's card first.
 
 To debug the popup, right-click it and choose **Inspect**. For the background script, use the **service worker** link on the extension's card.
 
@@ -37,6 +37,8 @@ for f in *.js; do node --check "$f" || break; done
 Then try the parts your change could affect:
 
 - **Pause:** pause a site, visit a page on it and on a subdomain, and check that neither is saved. Resume it and check that visits are saved again.
+- **Paused sites page:** open it from the popup. Add a site by name and by full address, an invalid one and a duplicate, then remove one.
+- **Sidebar and settings:** move between the pages at wide and narrow widths. Open settings from the extension's options and try each theme.
 - **Popup:** open it on a normal site, on a subdomain of a paused site, and on a `chrome://` page. Clear a site's history.
 - **History page:** try search, each filter and each sort order. Collapse days and scroll through a long list.
 - **Deletion:** delete one page, a shift-click selection and all history. Cancel a confirmation and check that nothing is deleted.

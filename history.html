@@ -3,51 +3,58 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>History Manager</title>
+    <title>History - History Manager</title>
     <script src="theme.js"></script>
     <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="sidebar.css" />
     <link rel="stylesheet" href="history.css" />
   </head>
   <body>
-    <form id="filters">
-      <div class="app-bar">
-        <h1><span class="icon i-history"></span>History</h1>
-        <label class="search">
-          <span class="icon i-search"></span>
-          <input id="search" type="search" placeholder="Search titles and addresses" aria-label="Search history" autofocus />
-          <button id="clearSearch" type="button" class="icon-button" title="Clear search" aria-label="Clear search" hidden><span class="icon i-close"></span></button>
-        </label>
-        <button id="deleteAll" type="button" class="error" disabled><span class="icon i-delete"></span>Delete all history</button>
-        <button id="theme" type="button" class="icon-button"><span class="icon i-theme"></span></button>
+    <aside class="sidebar">
+      <p class="brand"><img src="icons/icon-48.png" alt="" />History Manager</p>
+      <nav aria-label="Main">
+        <a href="history.html" aria-current="page"><span class="icon i-history"></span>History</a>
+        <a href="paused.html"><span class="icon i-pause"></span>Paused sites</a>
+        <a href="settings.html"><span class="icon i-settings"></span>Settings</a>
+      </nav>
+      <div class="about">
+        <a href="https://github.com/JcsnP/history-manager" target="_blank" rel="noreferrer"><span class="icon i-github"></span>GitHub</a>
+        <p id="version"></p>
       </div>
-
-      <div class="toolbar">
-        <div class="segments" role="radiogroup" aria-label="Last visited">
-          <label><input type="radio" name="range" value="any" checked />Any time</label>
-          <label><input type="radio" name="range" value="hour" />Last hour</label>
-          <label><input type="radio" name="range" value="today" />Today</label>
-          <label><input type="radio" name="range" value="yesterday" />Yesterday</label>
-          <label title="Last 7 days"><input type="radio" name="range" value="week" aria-label="Last 7 days" />7 days</label>
-          <label title="Last 30 days"><input type="radio" name="range" value="month" aria-label="Last 30 days" />30 days</label>
-          <label title="Older than 30 days"><input type="radio" name="range" value="older" aria-label="Older than 30 days" />Older</label>
+    </aside>
+    <div class="page">
+      <form id="filters">
+        <h1>History</h1>
+        <div class="app-bar">
+          <label class="search">
+            <span class="icon i-search"></span>
+            <input id="search" type="search" placeholder="Search titles and addresses" aria-label="Search history" autofocus />
+            <button id="clearSearch" type="button" class="icon-button" title="Clear search" aria-label="Clear search" hidden><span class="icon i-close"></span></button>
+          </label>
+          <div class="menus">
+            <div id="range"></div>
+            <div id="siteFilter"></div>
+            <div id="sort"></div>
+          </div>
         </div>
-        <div id="siteFilter"></div>
-        <div id="sort"></div>
-        <button id="reset" type="button" class="text" hidden>Reset</button>
-      </div>
 
-      <div id="selection">
-        <label><input id="selectAll" type="checkbox" disabled /><span id="count">Loading history…</span></label>
-        <button id="deleteSelected" type="button" class="filled error" hidden><span class="icon i-delete"></span>Delete selected</button>
-        <button id="collapseAll" type="button" class="text" hidden></button>
-      </div>
-    </form>
+        <div id="selection">
+          <label><input id="selectAll" type="checkbox" disabled /><span id="count">Loading history…</span></label>
+          <button id="reset" type="button" class="text" hidden>Clear filters</button>
+          <div class="bulk">
+            <button id="collapseAll" type="button" class="text" hidden></button>
+            <button id="deleteAll" type="button" class="text" disabled>Delete all history</button>
+            <button id="deleteSelected" type="button" class="filled error" hidden><span class="icon i-delete"></span>Delete selected</button>
+          </div>
+        </div>
+      </form>
 
-    <main>
-      <div id="list"></div>
-      <div id="empty" hidden><span class="icon i-history"></span><p id="emptyText"></p></div>
-      <div id="more"></div>
-    </main>
+      <main>
+        <div id="list"></div>
+        <div id="empty" hidden><span class="icon i-history"></span><p id="emptyText"></p></div>
+        <div id="more"></div>
+      </main>
+    </div>
     <p id="status" role="status"></p>
 
     <dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmText">
@@ -60,6 +67,7 @@
         </div>
       </form>
     </dialog>
+    <script type="module" src="sidebar.js"></script>
     <script type="module" src="history.js"></script>
   </body>
 </html>

@@ -1,0 +1,5 @@
+.page { max-width: 704px; padding-top: 16px; }
+h1 { margin: 0 0 16px; font-size: 20px; font-weight: 700; line-height: 36px; }
+.setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border: solid var(--outline-variant); border-width: 1px 0; }
+h2 { margin: 0; font-size: 14px; font-weight: 600; }
+.setting p { margin: 0; color: var(--on-surface-variant); }

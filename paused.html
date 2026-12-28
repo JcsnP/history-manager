@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Paused sites - History Manager</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="sidebar.css" />
+    <link rel="stylesheet" href="paused.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <p class="brand"><img src="icons/icon-48.png" alt="" />History Manager</p>
+      <nav aria-label="Main">
+        <a href="history.html"><span class="icon i-history"></span>History</a>
+        <a href="paused.html" aria-current="page"><span class="icon i-pause"></span>Paused sites</a>
+        <a href="settings.html"><span class="icon i-settings"></span>Settings</a>
+      </nav>
+      <div class="about">
+        <a href="https://github.com/JcsnP/history-manager" target="_blank" rel="noreferrer"><span class="icon i-github"></span>GitHub</a>
+        <p id="version"></p>
+      </div>
+    </aside>
+    <main class="page">
+      <h1>Paused sites</h1>
+      <p id="intro">New visits to these sites and their subdomains aren't kept. Pages already saved stay until you delete them.</p>
+      <form id="add" novalidate>
+        <input id="newSite" type="text" inputmode="url" placeholder="example.com" aria-label="Site to pause" aria-describedby="status" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus />
+        <button class="filled">Add site</button>
+      </form>
+      <p id="status" role="status"></p>
+      <h2 id="count"></h2>
+      <ul id="list" aria-labelledby="count"></ul>
+    </main>
+    <script type="module" src="sidebar.js"></script>
+    <script type="module" src="paused.js"></script>
+  </body>
+</html>
